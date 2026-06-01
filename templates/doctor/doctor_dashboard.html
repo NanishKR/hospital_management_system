@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Doctor Dashboard</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#0ea5e9);
+    padding:40px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:25px;
+    padding:35px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:30px;
+}
+
+.title{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.icon-box{
+    width:75px;
+    height:75px;
+    border-radius:50%;
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.icon-box i{
+    font-size:32px;
+    color:#0ea5e9;
+}
+
+.title-text h1{
+    color:white;
+    margin-bottom:5px;
+}
+
+.title-text p{
+    color:#dbeafe;
+}
+
+.patient-count{
+    background:rgba(255,255,255,0.15);
+    color:white;
+    padding:12px 20px;
+    border-radius:12px;
+    font-weight:600;
+}
+
+.table-wrapper{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:15px;
+}
+
+thead{
+    background:linear-gradient(135deg,#10b981,#059669);
+}
+
+th{
+    color:white;
+    padding:18px;
+    text-align:center;
+    font-size:16px;
+}
+
+tbody{
+    background:white;
+}
+
+td{
+    padding:16px;
+    text-align:center;
+    border-bottom:1px solid #e5e7eb;
+}
+
+tbody tr{
+    transition:0.3s;
+}
+
+tbody tr:hover{
+    background:#f8fafc;
+}
+
+.mobile-badge{
+    display:inline-block;
+    background:#dbeafe;
+    color:#1e40af;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+    color:#dbeafe;
+    font-size:13px;
+}
+
+@media(max-width:768px){
+
+    .header{
+        flex-direction:column;
+        text-align:center;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <div class="title">
+
+            <div class="icon-box">
+                <i class="fa-solid fa-user-doctor"></i>
+            </div>
+
+            <div class="title-text">
+                <h1>Doctor Dashboard</h1>
+                <p>Assigned Patient Records</p>
+            </div>
+
+        </div>
+
+        <div class="patient-count">
+            Total Patients: {{ patient_details|length }}
+        </div>
+
+    </div>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>
+                        <i class="fa-solid fa-user"></i>
+                        Patient Name
+                    </th>
+
+                    <th>
+                        <i class="fa-solid fa-phone"></i>
+                        Mobile Number
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            {% for patient in patient_details %}
+
+                <tr>
+
+                    <td>
+                        {{ patient[1] }}
+                    </td>
+
+                    <td>
+                        <span class="mobile-badge">
+                            {{ patient[2] }}
+                        </span>
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="footer">
+        © 2026 MedCare Hospital Management System
+    </div>
+
+</div>
+
+</body>
+</html>

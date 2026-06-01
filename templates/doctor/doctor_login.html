@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Doctor Registration</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#0ea5e9);
+    padding:20px;
+}
+
+.container{
+    width:500px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+.logo{
+    width:80px;
+    height:80px;
+    margin:auto;
+    background:white;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.logo i{
+    font-size:35px;
+    color:#0ea5e9;
+}
+
+h1{
+    text-align:center;
+    color:white;
+    margin-bottom:8px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#dbeafe;
+    margin-bottom:30px;
+    font-size:14px;
+}
+
+.input-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    color:white;
+    font-weight:600;
+}
+
+.input-box{
+    position:relative;
+}
+
+.input-box i{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#64748b;
+}
+
+input,
+select{
+    width:100%;
+    padding:14px 14px 14px 45px;
+    border:none;
+    border-radius:12px;
+    font-size:15px;
+    background:white;
+}
+
+input:focus,
+select:focus{
+    outline:none;
+    box-shadow:0 0 0 3px rgba(14,165,233,0.3);
+}
+
+.register-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#10b981,#059669);
+    color:white;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.register-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.25);
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+    color:#cbd5e1;
+    font-size:13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">
+        <i class="fa-solid fa-user-doctor"></i>
+    </div>
+
+    <h1>Doctor Registration</h1>
+
+    <p class="subtitle">
+        Add a doctor to the Hospital Management System
+    </p>
+
+    <form action="/doctor" method="POST">
+
+        <div class="input-group">
+            <label>Doctor Name</label>
+
+            <div class="input-box">
+                <i class="fa-solid fa-user-doctor"></i>
+
+                <input
+                    type="text"
+                    name="doctor_name"
+                    placeholder="Enter doctor name"
+                    required>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Department</label>
+
+            <div class="input-box">
+                <i class="fa-solid fa-stethoscope"></i>
+
+                <select name="doctor_department" required>
+                    <option value="">Select Department</option>
+                    <option value="General">General Medicine</option>
+                    <option value="BDS">Dental (BDS)</option>
+                    <option value="Cardio">Cardiology</option>
+                    <option value="Neuro">Neurology</option>
+                    <option value="Ortho">Orthopedics</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+
+            <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+                    type="password"
+                    name="doctor_password"
+                    placeholder="Enter password"
+                    required>
+            </div>
+        </div>
+
+        <button type="submit" class="register-btn">
+            <i class="fa-solid fa-user-plus"></i>
+            Register Doctor
+        </button>
+
+    </form>
+
+    <div class="footer">
+        © 2026 MedCare Hospital Management System
+    </div>
+
+</div>
+
+</body>
+</html>

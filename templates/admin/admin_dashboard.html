@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#0ea5e9);
+    padding:20px;
+}
+
+.container{
+    width:550px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+.header{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.logo{
+    width:90px;
+    height:90px;
+    margin:auto;
+    background:white;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.logo i{
+    font-size:40px;
+    color:#0ea5e9;
+}
+
+h1{
+    color:white;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#dbeafe;
+    font-size:15px;
+}
+
+.dashboard-grid{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.dashboard-btn{
+    width:100%;
+    border:none;
+    border-radius:15px;
+    padding:18px;
+    color:white;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    transition:0.3s;
+}
+
+.dashboard-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.25);
+}
+
+.patient-btn{
+    background:linear-gradient(135deg,#10b981,#059669);
+}
+
+.doctor-btn{
+    background:linear-gradient(135deg,#3b82f6,#2563eb);
+}
+
+.view-btn{
+    background:linear-gradient(135deg,#f97316,#ea580c);
+}
+
+.dashboard-btn i{
+    font-size:18px;
+}
+
+.footer{
+    text-align:center;
+    margin-top:25px;
+    color:#cbd5e1;
+    font-size:13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <div class="logo">
+            <i class="fa-solid fa-user-shield"></i>
+        </div>
+
+        <h1>Admin Dashboard</h1>
+
+        <p class="subtitle">
+            Hospital Management System Control Panel
+        </p>
+
+    </div>
+
+    <div class="dashboard-grid">
+
+        <form action="/view_patients" method="GET">
+            <button type="submit"
+                    class="dashboard-btn patient-btn">
+                <i class="fa-solid fa-bed-pulse"></i>
+                View Patients
+            </button>
+        </form>
+
+        <form action="/add_doctor" method="GET">
+            <button type="submit"
+                    class="dashboard-btn doctor-btn">
+                <i class="fa-solid fa-user-doctor"></i>
+                Add Doctor
+            </button>
+        </form>
+
+        <form action="/view_doctors" method="GET">
+            <button type="submit"
+                    class="dashboard-btn view-btn">
+                <i class="fa-solid fa-stethoscope"></i>
+                View Doctors
+            </button>
+        </form>
+
+    </div>
+
+    <div class="footer">
+        © 2026 MedCare Hospital Management System
+    </div>
+
+</div>
+
+</body>
+</html>
